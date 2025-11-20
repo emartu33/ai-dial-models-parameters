@@ -1,14 +1,24 @@
 from task.app.main import run
 
-# TODO:
-#  Try `max_tokens` parameter. It sets the maximum length of the AI's response. The AI will stop generating text once it hits this limit.
-#  User massage: What is token when we are working with LLM?
+def test_seed_parameter():
+    # Test with seed
+    print("\n" + "="*40 + " With Seed=42 " + "="*40)
+    run(
+        deployment_name='gpt-4o',
+        print_request=False,
+        print_only_content=True,
+        seed=42,
+        n=5
+    )
 
-run(
-    deployment_name='gpt-4o',
-    # TODO:
-    #  Use `max_tokens` parameter with value 10
-)
+    # Test without seed
+    print("\n" + "="*40 + " Without Seed " + "="*40)
+    run(
+        deployment_name='gpt-4o',
+        print_request=False,
+        print_only_content=True,
+        n=5
+    )
 
-# Previously, we have seen that the `finish_reason` in choice was `stop`, but now it is `length`, and if you check the
-# `content,` it is clearly unfinished.
+if __name__ == "__main__":
+    test_seed_parameter()

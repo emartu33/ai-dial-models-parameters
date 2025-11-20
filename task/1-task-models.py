@@ -1,21 +1,19 @@
 from task.app.main import run
 
-# HINT: All available models you can find here: https://ai-proxy.lab.epam.com/openai/models
+def test_models():
+    models = [
+        'gpt-4o',
+        'claude-3-7-sonnet@20250219',
+        'gemini-2.5-pro'
+    ]
 
-# TODO:
-#  Try different models (`deployment_name`) with such user request:
-#  User massage: What LLMs can do?
+    for index, model in enumerate(models, 1):
+        print(f"\n{'='*30} TEST {index}: {model} {'='*30}")
+        run(
+            deployment_name=model,
+            print_request=True,
+            print_only_content=False
+        )
 
-# Models to try:
-# - gpt-4o
-# - claude-3-7-sonnet@20250219
-# - gemini-2.5-pro
-
-run(
-    deployment_name='INSERT_DEPLOYMENT_NAME',
-    print_request=False, # Switch to False if you do not want to see the request in console
-    print_only_content=False, # Switch to True if you want to see only content from response
-)
-
-# The main goal of this task is to explore the functional capabilities of DIAL to be able to work with different
-# LLMs through unified API
+if __name__ == "__main__":
+    test_models()

@@ -1,21 +1,20 @@
 from task.app.main import run
 
-# TODO:
-#  Try the `n` parameter with different models (`deployment_name`). With the parameter `n`, we can configure how many
-#       chat completion choices to generate for each input message
-#  User massage: Why is the snow white?
+def test_multiple_responses():
+    models_params = [
+        ('gpt-4o', 3),
+        ('claude-3-7-sonnet@20250219', 2),
+        ('gemini-2.5-pro', 4)
+    ]
 
-# Models to try:
-# - gpt-4o
-# - claude-3-7-sonnet@20250219
-# - gemini-2.5-pro
+    for model, n_value in models_params:
+        print(f"\n{'='*40} Testing {model} with n={n_value} {'='*40}")
+        run(
+            deployment_name=model,
+            print_request=False,
+            print_only_content=False,
+            n=n_value
+        )
 
-run(
-    # TODO:
-    #  1. Provide `deployment_name` with model from the list above👆
-    #  2. Use `n` parameter with value in range from 1 to 5!
-)
-
-# Pay attention to the number of choices in the response!
-# If you have worked with ChatGPT, you have probably seen responses where ChatGPT offers you a choice between two
-# responses to select which one you prefer. This is done with the `n` parameter.
+if __name__ == "__main__":
+    test_multiple_responses()

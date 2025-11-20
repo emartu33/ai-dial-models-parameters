@@ -1,21 +1,20 @@
 from task.app.main import run
 
-# TODO:
-#  Try `frequency_penalty` parameter.
-#  Positive values penalize new tokens based on their existing frequency in the text so far, decreasing the model's
-#  likelihood to repeat the same line verbatim. Higher values == less repetitive text.
-#       Range: -2.0 to 2.0
-#       Default: 0.0
-#  User massage: Explain the water cycle in simple terms for children
+def test_frequency_penalty():
+    penalties = [-2.0, 0.0, 2.0]  # Test negative, neutral, positive
 
-run(
-    deployment_name='gpt-4o',
-    print_only_content=True,
-    # TODO:
-    #  Use `frequency_penalty` parameter with different range (-2.0 to 2.0).
-)
+    for penalty in penalties:
+        print(f"\n{'='*40} Frequency Penalty: {penalty} {'='*40}")
+        try:
+            run(
+                deployment_name='gpt-4o',
+                print_request=False,
+                print_only_content=True,
+                frequency_penalty=penalty,
+                max_tokens=100  # Prevent infinite loops
+            )
+        except Exception as e:
+            print(f"Error: {str(e)}")
 
-# Pay attention that when we set for `gpt-4o` frequency_penalty as -2.0 - the request is running too long,
-# and in the result we can get something strange (such as repetitive words in the end).
-# Copy the results and then check with separate request and ask LLM where is more repetitive blocks in texts.
-# For Anthropic and Gemini this parameter will be ignored
+if __name__ == "__main__":
+    test_frequency_penalty()
